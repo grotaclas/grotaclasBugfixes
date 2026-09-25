@@ -144,3 +144,5 @@
 - Add fallbacks for missions which require clergy loyalty
 # 2026-09-18
 - Add fallbacks for missions which require clergy influence
+# 2026-09-25
+- Prevent volcanic eruption from happening for the same province twice

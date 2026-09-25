@@ -1218,3 +1218,21 @@ clergy is not present
 Bugreport: https://forum.paradoxplaza.com/forum/threads/eu-iv-taungu-restore-pagodas-mission-cannot-be-completed.1449182/
 Patch: [0125-Add-fallbacks-for-missions-which-require-clergy-influence](patches/0125-Add-fallbacks-for-missions-which-require-clergy-influence.patch)
 
+# 2026-09-25
+
+## Prevent volcanic eruption from happening for the same province twice
+
+The event "The Beginning of Fire"(volcano_events.1) sets the province
+flag volcanic_eruption and the hidden event volcano_events.2 which
+triggers volcano_events.1 only happens if there is a volcano province
+without that flag. But then it fires volcano_events.1 for a random
+volcano province without checking the flag, so the player could have
+gotten the event for the same provinces over and over again as long as
+they still have one province without the flag.
+
+This patch changes volcano_events.2 to only trigger volcano_events.1 for
+provinces which don't yet have the volcanic_eruption flag.
+
+No Bugreport, but reported on the steam page of the mod by the user Fenikkusu
+Patch: [0126-Prevent-volcanic-eruption-from-happening-for-the-same-province-twice](patches/0126-Prevent-volcanic-eruption-from-happening-for-the-same-province-twice.patch)
+
