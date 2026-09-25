@@ -1,0 +1,37 @@
+From d9bfe17163b5f112faa050ed5c73c8fc1bde03bd Mon Sep 17 00:00:00 2001
+From: grotaclas <grotaclas@gmail.com>
+Date: Fri, 25 Sep 2026 10:10:07 -0000
+Subject: [PATCH] Prevent volcanic eruption from happening for the same
+ province twice
+
+The event "The Beginning of Fire"(volcano_events.1) sets the province
+flag volcanic_eruption and the hidden event volcano_events.2 which
+triggers volcano_events.1 only happens if there is a volcano province
+without that flag. But then it fires volcano_events.1 for a random
+volcano province without checking the flag, so the player could have
+gotten the event for the same provinces over and over again as long as
+they still have one province without the flag.
+
+This patch changes volcano_events.2 to only trigger volcano_events.1 for
+provinces which don't yet have the volcanic_eruption flag.
+
+No Bugreport, but reported on the steam page of the mod by the user Fenikkusu
+---
+ events/Volcano_events.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/events/Volcano_events.txt b/events/Volcano_events.txt
+index 036349fb..eff39151 100755
+--- a/events/Volcano_events.txt
++++ b/events/Volcano_events.txt
+@@ -68,6 +68,7 @@ country_event = {
+ 		random_owned_province = {
+ 			limit = {
+ 				is_volcanic_area = yes
++				NOT = { has_province_flag = volcanic_eruption }
+ 			}
+ 			province_event = {
+ 				id = volcano_events.1
+-- 
+2.53.0
+
