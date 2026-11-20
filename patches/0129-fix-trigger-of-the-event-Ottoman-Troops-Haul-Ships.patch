@@ -1,0 +1,60 @@
+From d4e61e367b867305c817eb7e2b1c3a502f8adf04 Mon Sep 17 00:00:00 2001
+From: grotaclas <grotaclas@gmail.com>
+Date: Fri, 20 Nov 2026 13:34:22 -0000
+Subject: [PATCH] fix trigger of the event "Ottoman Troops Haul Ships"
+
+The text and title of "Ottoman Troops Haul Ships"(MEE_Byzantine_Events.43)
+are written from Byzantium's perspective and it has tag = BYZ in
+the trigger, but in the rest of the trigger and effect it looks like ROOT
+was supposed to be TUR. This patch changes the trigger so that
+Constantinople(151) needs to be sieged by TUR and Koaceli(316) needs to
+be owned and controlled by TUR and it changes the effect so that TUR
+gains galleys in Koaceli(316).
+Inspiration for this fix came from the mod
+https://steamcommunity.com/sharedfiles/filedetails/?id=3740594928 which
+was suggested to me by BlackBear on the steam workshop, but I fixed it
+by applying the effects to TUR instead firing the event for them,
+because the event title and text indicate that it was meant for BYZ
+---
+ events/flavorBYZ.txt | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/events/flavorBYZ.txt b/events/flavorBYZ.txt
+index 8ddd1be1..5cee0ab8 100755
+--- a/events/flavorBYZ.txt
++++ b/events/flavorBYZ.txt
+@@ -2873,11 +2873,11 @@ country_event = {
+ 		tag = BYZ
+ 		151 = {
+ 			owned_by = BYZ
+-			sieged_by = ROOT
++			sieged_by = TUR
+ 		}
+ 		316 = {
+-			owned_by = ROOT 
+-			controlled_by = ROOT
++			owned_by = TUR
++			controlled_by = TUR
+ 		}
+ 	}
+ 	
+@@ -2889,11 +2889,11 @@ country_event = {
+ 		}
+ 
+ 		316 = {
+-			galley = ROOT
+-			galley = ROOT
+-			galley = ROOT
+-			galley = ROOT
+-			galley = ROOT
++			galley = TUR
++			galley = TUR
++			galley = TUR
++			galley = TUR
++			galley = TUR
+ 		}
+ 	}
+ }
+-- 
+2.53.0
+
