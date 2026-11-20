@@ -148,3 +148,5 @@
 - Prevent volcanic eruption from happening for the same province twice
 # 2026-11-20
 - Fix Cathedrals incorrectly granting Aztec Religious Education modifier
+- Limit Ruler of our Culture/Religion opinion to +35
+- fix trigger of the event "Ottoman Troops Haul Ships"

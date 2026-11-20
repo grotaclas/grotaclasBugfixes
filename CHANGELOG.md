@@ -1251,3 +1251,40 @@ Thank you GlompSpark for finding the bug and suggesting a fix
 No bugreport, but reddit post: https://www.reddit.com/r/eu4/comments/1y0go97/til_cathedrals_incorrectly_grant_the_aztec/
 Patch: [0127-Fix-Cathedrals-incorrectly-granting-Aztec-Religious-Education-modifier](patches/0127-Fix-Cathedrals-incorrectly-granting-Aztec-Religious-Education-modifier.patch)
 
+## Limit Ruler of our Culture/Religion opinion to +35
+
+These modifiers give your country +35 opinion for countries which have
+the same culture or religion as your ruler. They are given by events
+which fire when a ruler has a different culture or religion as
+the country(culture_religion_events.2 and culture_religion_events.9).
+Colonial nations(and due to the colonial parent bug also countries which
+form a post-colonial tag) get rulers of the culture and religion of
+their colonial parent and as republics they often get new rulers which
+allows the event culture_religion_events.2 to fire relatively often
+which can cause them to get +200 opinion of their overlord, just from
+that modifier. This can prevent them from declaring independence and in
+general it seems unintended that the modifier can get so high. With this
+patch, the modifier just gets reset to +35 if the event fires again
+instead of stacking up to +200.
+
+The idea is from the mod
+https://steamcommunity.com/sharedfiles/filedetails/?id=3782745760 which
+was suggested to me by BlackBear on the steam workshop
+Patch: [0128-Limit-Ruler-of-our-CultureReligion-opinion-to-35](patches/0128-Limit-Ruler-of-our-CultureReligion-opinion-to-35.patch)
+
+## fix trigger of the event "Ottoman Troops Haul Ships"
+
+The text and title of "Ottoman Troops Haul Ships"(MEE_Byzantine_Events.43)
+are written from Byzantium's perspective and it has tag = BYZ in
+the trigger, but in the rest of the trigger and effect it looks like ROOT
+was supposed to be TUR. This patch changes the trigger so that
+Constantinople(151) needs to be sieged by TUR and Koaceli(316) needs to
+be owned and controlled by TUR and it changes the effect so that TUR
+gains galleys in Koaceli(316).
+Inspiration for this fix came from the mod
+https://steamcommunity.com/sharedfiles/filedetails/?id=3740594928 which
+was suggested to me by BlackBear on the steam workshop, but I fixed it
+by applying the effects to TUR instead firing the event for them,
+because the event title and text indicate that it was meant for BYZ
+Patch: [0129-fix-trigger-of-the-event-Ottoman-Troops-Haul-Ships](patches/0129-fix-trigger-of-the-event-Ottoman-Troops-Haul-Ships.patch)
+
