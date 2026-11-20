@@ -1236,3 +1236,18 @@ provinces which don't yet have the volcanic_eruption flag.
 No Bugreport, but reported on the steam page of the mod by the user Fenikkusu
 Patch: [0126-Prevent-volcanic-eruption-from-happening-for-the-same-province-twice](patches/0126-Prevent-volcanic-eruption-from-happening-for-the-same-province-twice.patch)
 
+# 2026-11-20
+
+## Fix Cathedrals incorrectly granting Aztec Religious Education modifier
+
+Add a check to the on_build for cathedrals so that the modifier
+"Religious Education"(azt_religious_classes) is only applied if the
+country has the flag azt_temples_buffs_flag from the aztec mission
+"Teopixqui in Classes"(azt_religious_schools) instead of giving the
+modifier to all countries which build a cathedral.
+
+Thank you GlompSpark for finding the bug and suggesting a fix
+
+No bugreport, but reddit post: https://www.reddit.com/r/eu4/comments/1y0go97/til_cathedrals_incorrectly_grant_the_aztec/
+Patch: [0127-Fix-Cathedrals-incorrectly-granting-Aztec-Religious-Education-modifier](patches/0127-Fix-Cathedrals-incorrectly-granting-Aztec-Religious-Education-modifier.patch)
+

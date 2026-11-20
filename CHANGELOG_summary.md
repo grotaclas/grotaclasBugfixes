@@ -146,3 +146,5 @@
 - Add fallbacks for missions which require clergy influence
 # 2026-09-25
 - Prevent volcanic eruption from happening for the same province twice
+# 2026-11-20
+- Fix Cathedrals incorrectly granting Aztec Religious Education modifier
