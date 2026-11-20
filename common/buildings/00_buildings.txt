@@ -1190,10 +1190,15 @@ cathedral = {
 				}
 			}
 		}
-		add_province_modifier = {
-			name = azt_religious_classes
-			duration = -1
-			hidden = yes
+		if = {
+			limit = {
+				FROM = { has_country_flag = azt_temples_buffs_flag }
+			}
+			add_province_modifier = {
+				name = azt_religious_classes
+				duration = -1
+				hidden = yes
+			}
 		}
 	}
 	on_destroyed = {

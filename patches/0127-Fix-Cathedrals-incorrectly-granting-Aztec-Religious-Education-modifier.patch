@@ -1,0 +1,46 @@
+From 8806fc23ec8d71e34f1374b421c187d7f5e1c132 Mon Sep 17 00:00:00 2001
+From: grotaclas <grotaclas@gmail.com>
+Date: Fri, 20 Nov 2026 12:23:43 -0000
+Subject: [PATCH] Fix Cathedrals incorrectly granting Aztec Religious Education
+ modifier
+
+Add a check to the on_build for cathedrals so that the modifier
+"Religious Education"(azt_religious_classes) is only applied if the
+country has the flag azt_temples_buffs_flag from the aztec mission
+"Teopixqui in Classes"(azt_religious_schools) instead of giving the
+modifier to all countries which build a cathedral.
+
+Thank you GlompSpark for finding the bug and suggesting a fix
+
+No bugreport, but reddit post: https://www.reddit.com/r/eu4/comments/1y0go97/til_cathedrals_incorrectly_grant_the_aztec/
+---
+ common/buildings/00_buildings.txt | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/common/buildings/00_buildings.txt b/common/buildings/00_buildings.txt
+index 389e7047..60718f32 100755
+--- a/common/buildings/00_buildings.txt
++++ b/common/buildings/00_buildings.txt
+@@ -1190,10 +1190,15 @@ cathedral = {
+ 				}
+ 			}
+ 		}
+-		add_province_modifier = {
+-			name = azt_religious_classes
+-			duration = -1
+-			hidden = yes
++		if = {
++			limit = {
++				FROM = { has_country_flag = azt_temples_buffs_flag }
++			}
++			add_province_modifier = {
++				name = azt_religious_classes
++				duration = -1
++				hidden = yes
++			}
+ 		}
+ 	}
+ 	on_destroyed = {
+-- 
+2.53.0
+
