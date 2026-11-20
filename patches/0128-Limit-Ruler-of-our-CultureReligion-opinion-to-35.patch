@@ -1,0 +1,47 @@
+From ba22ecc760ccf53403cd07b1c9157e9afa163002 Mon Sep 17 00:00:00 2001
+From: grotaclas <grotaclas@gmail.com>
+Date: Fri, 20 Nov 2026 13:34:22 -0000
+Subject: [PATCH] Limit Ruler of our Culture/Religion opinion to +35
+
+These modifiers give your country +35 opinion for countries which have
+the same culture or religion as your ruler. They are given by events
+which fire when a ruler has a different culture or religion as
+the country(culture_religion_events.2 and culture_religion_events.9).
+Colonial nations(and due to the colonial parent bug also countries which
+form a post-colonial tag) get rulers of the culture and religion of
+their colonial parent and as republics they often get new rulers which
+allows the event culture_religion_events.2 to fire relatively often
+which can cause them to get +200 opinion of their overlord, just from
+that modifier. This can prevent them from declaring independence and in
+general it seems unintended that the modifier can get so high. With this
+patch, the modifier just gets reset to +35 if the event fires again
+instead of stacking up to +200.
+
+The idea is from the mod
+https://steamcommunity.com/sharedfiles/filedetails/?id=3782745760 which
+was suggested to me by BlackBear on the steam workshop
+---
+ common/opinion_modifiers/00_opinion_modifiers.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/common/opinion_modifiers/00_opinion_modifiers.txt b/common/opinion_modifiers/00_opinion_modifiers.txt
+index 5d1c2b76..b3238515 100755
+--- a/common/opinion_modifiers/00_opinion_modifiers.txt
++++ b/common/opinion_modifiers/00_opinion_modifiers.txt
+@@ -3941,11 +3941,13 @@ unsafe_caravans = {
+ opinion_ruler_of_our_culture = {
+ 	opinion = 35
+ 	yearly_decay = 1
++	max = 35
+ }
+ 
+ opinion_ruler_of_our_religion = {
+ 	opinion = 35
+ 	yearly_decay = 1
++	max = 35
+ }
+ 
+ entertaining_heathens = {
+-- 
+2.53.0
+
